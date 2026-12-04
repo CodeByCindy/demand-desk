@@ -1,0 +1,8 @@
+.env
+.venv/
+.venv-old-*/
+__pycache__/
+memory/
+cache/
+backups/
+*.pyc

@@ -1,0 +1,853 @@
+{
+  "as_of": "2026-12-02",
+  "history_days": 56,
+  "backtest_days": 21,
+  "method": "weighted same-weekday average of the last 4 weeks, holidays matched to Sundays/holidays; no weather",
+  "regions": {
+    "CA ISO-TAC": {
+      "label": "California ISO (whole grid)",
+      "complete_days": 56,
+      "skipped_days": [],
+      "backtest_hourly_points": 504,
+      "summary": {
+        "days": 21,
+        "mean_mape_pct": 3.96,
+        "worst_mape_pct": 6.98,
+        "mean_abs_peak_error_pct": 4.91,
+        "peak_hour_within_1h_pct": 28.6,
+        "baseline_mean_mape_pct": 4.91,
+        "beats_baseline_days": 14,
+        "paired_days": 21
+      },
+      "band_low_high": [
+        0.9542,
+        1.0769
+      ],
+      "per_day": [
+        {
+          "date": "2026-11-11",
+          "mape_pct": 2.529,
+          "baseline_mape_pct": 2.074,
+          "peak_error_pct": -0.155,
+          "peak_hour_diff": -7
+        },
+        {
+          "date": "2026-11-12",
+          "mape_pct": 3.158,
+          "baseline_mape_pct": 2.473,
+          "peak_error_pct": -0.284,
+          "peak_hour_diff": 4
+        },
+        {
+          "date": "2026-11-13",
+          "mape_pct": 3.47,
+          "baseline_mape_pct": 2.566,
+          "peak_error_pct": -4.235,
+          "peak_hour_diff": 3
+        },
+        {
+          "date": "2026-11-14",
+          "mape_pct": 3.434,
+          "baseline_mape_pct": 3.242,
+          "peak_error_pct": 5.061,
+          "peak_hour_diff": 2
+        },
+        {
+          "date": "2026-11-15",
+          "mape_pct": 2.706,
+          "baseline_mape_pct": 3.41,
+          "peak_error_pct": 1.703,
+          "peak_hour_diff": 8
+        },
+        {
+          "date": "2026-11-16",
+          "mape_pct": 2.541,
+          "baseline_mape_pct": 2.834,
+          "peak_error_pct": 1.145,
+          "peak_hour_diff": -2
+        },
+        {
+          "date": "2026-11-17",
+          "mape_pct": 3.056,
+          "baseline_mape_pct": 3.917,
+          "peak_error_pct": 2.083,
+          "peak_hour_diff": -2
+        },
+        {
+          "date": "2026-11-18",
+          "mape_pct": 5.364,
+          "baseline_mape_pct": 5.979,
+          "peak_error_pct": -9.2,
+          "peak_hour_diff": 1
+        },
+        {
+          "date": "2026-11-19",
+          "mape_pct": 5.071,
+          "baseline_mape_pct": 6.068,
+          "peak_error_pct": -13.905,
+          "peak_hour_diff": -4
+        },
+        {
+          "date": "2026-11-20",
+          "mape_pct": 5.679,
+          "baseline_mape_pct": 6.581,
+          "peak_error_pct": -2.872,
+          "peak_hour_diff": 1
+        },
+        {
+          "date": "2026-11-21",
+          "mape_pct": 6.52,
+          "baseline_mape_pct": 7.31,
+          "peak_error_pct": -8.061,
+          "peak_hour_diff": 1
+        },
+        {
+          "date": "2026-11-22",
+          "mape_pct": 6.442,
+          "baseline_mape_pct": 6.093,
+          "peak_error_pct": -7.962,
+          "peak_hour_diff": 8
+        },
+        {
+          "date": "2026-11-23",
+          "mape_pct": 4.234,
+          "baseline_mape_pct": 4.378,
+          "peak_error_pct": -2.208,
+          "peak_hour_diff": -4
+        },
+        {
+          "date": "2026-11-24",
+          "mape_pct": 3.206,
+          "baseline_mape_pct": 2.717,
+          "peak_error_pct": -5.122,
+          "peak_hour_diff": -4
+        },
+        {
+          "date": "2026-11-25",
+          "mape_pct": 2.244,
+          "baseline_mape_pct": 4.643,
+          "peak_error_pct": -0.357,
+          "peak_hour_diff": -1
+        },
+        {
+          "date": "2026-11-26",
+          "mape_pct": 4.891,
+          "baseline_mape_pct": 13.386,
+          "peak_error_pct": -7.305,
+          "peak_hour_diff": -4
+        },
+        {
+          "date": "2026-11-27",
+          "mape_pct": 6.983,
+          "baseline_mape_pct": 9.039,
+          "peak_error_pct": 8.965,
+          "peak_hour_diff": 1
+        },
+        {
+          "date": "2026-11-28",
+          "mape_pct": 2.585,
+          "baseline_mape_pct": 5.548,
+          "peak_error_pct": -2.279,
+          "peak_hour_diff": -3
+        },
+        {
+          "date": "2026-11-29",
+          "mape_pct": 3.676,
+          "baseline_mape_pct": 5.889,
+          "peak_error_pct": -7.02,
+          "peak_hour_diff": -4
+        },
+        {
+          "date": "2026-11-30",
+          "mape_pct": 2.917,
+          "baseline_mape_pct": 3.117,
+          "peak_error_pct": -8.78,
+          "peak_hour_diff": 2
+        },
+        {
+          "date": "2026-12-01",
+          "mape_pct": 2.518,
+          "baseline_mape_pct": 1.765,
+          "peak_error_pct": -4.358,
+          "peak_hour_diff": 0
+        }
+      ]
+    },
+    "PGE-TAC": {
+      "label": "PG&E area",
+      "complete_days": 56,
+      "skipped_days": [],
+      "backtest_hourly_points": 504,
+      "summary": {
+        "days": 21,
+        "mean_mape_pct": 6.96,
+        "worst_mape_pct": 14.55,
+        "mean_abs_peak_error_pct": 4.97,
+        "peak_hour_within_1h_pct": 100.0,
+        "baseline_mean_mape_pct": 8.32,
+        "beats_baseline_days": 14,
+        "paired_days": 21
+      },
+      "band_low_high": [
+        0.9455,
+        1.1538
+      ],
+      "per_day": [
+        {
+          "date": "2026-11-11",
+          "mape_pct": 5.348,
+          "baseline_mape_pct": 4.121,
+          "peak_error_pct": -0.706,
+          "peak_hour_diff": 1
+        },
+        {
+          "date": "2026-11-12",
+          "mape_pct": 3.598,
+          "baseline_mape_pct": 2.809,
+          "peak_error_pct": 0.176,
+          "peak_hour_diff": 1
+        },
+        {
+          "date": "2026-11-13",
+          "mape_pct": 6.066,
+          "baseline_mape_pct": 7.144,
+          "peak_error_pct": -2.688,
+          "peak_hour_diff": 1
+        },
+        {
+          "date": "2026-11-14",
+          "mape_pct": 2.708,
+          "baseline_mape_pct": 1.631,
+          "peak_error_pct": -0.836,
+          "peak_hour_diff": 1
+        },
+        {
+          "date": "2026-11-15",
+          "mape_pct": 7.399,
+          "baseline_mape_pct": 7.469,
+          "peak_error_pct": -5.734,
+          "peak_hour_diff": 1
+        },
+        {
+          "date": "2026-11-16",
+          "mape_pct": 5.855,
+          "baseline_mape_pct": 6.893,
+          "peak_error_pct": -5.557,
+          "peak_hour_diff": 1
+        },
+        {
+          "date": "2026-11-17",
+          "mape_pct": 5.979,
+          "baseline_mape_pct": 7.57,
+          "peak_error_pct": -5.776,
+          "peak_hour_diff": 0
+        },
+        {
+          "date": "2026-11-18",
+          "mape_pct": 14.555,
+          "baseline_mape_pct": 16.479,
+          "peak_error_pct": -12.09,
+          "peak_hour_diff": 1
+        },
+        {
+          "date": "2026-11-19",
+          "mape_pct": 10.282,
+          "baseline_mape_pct": 11.331,
+          "peak_error_pct": -8.589,
+          "peak_hour_diff": 1
+        },
+        {
+          "date": "2026-11-20",
+          "mape_pct": 7.401,
+          "baseline_mape_pct": 9.646,
+          "peak_error_pct": -6.939,
+          "peak_hour_diff": 1
+        },
+        {
+          "date": "2026-11-21",
+          "mape_pct": 13.732,
+          "baseline_mape_pct": 13.672,
+          "peak_error_pct": -10.524,
+          "peak_hour_diff": 1
+        },
+        {
+          "date": "2026-11-22",
+          "mape_pct": 13.246,
+          "baseline_mape_pct": 8.829,
+          "peak_error_pct": -7.213,
+          "peak_hour_diff": 0
+        },
+        {
+          "date": "2026-11-23",
+          "mape_pct": 8.411,
+          "baseline_mape_pct": 6.505,
+          "peak_error_pct": -5.425,
+          "peak_hour_diff": 0
+        },
+        {
+          "date": "2026-11-24",
+          "mape_pct": 7.802,
+          "baseline_mape_pct": 4.972,
+          "peak_error_pct": -5.366,
+          "peak_hour_diff": 0
+        },
+        {
+          "date": "2026-11-25",
+          "mape_pct": 4.596,
+          "baseline_mape_pct": 11.985,
+          "peak_error_pct": 1.102,
+          "peak_hour_diff": 0
+        },
+        {
+          "date": "2026-11-26",
+          "mape_pct": 5.909,
+          "baseline_mape_pct": 15.624,
+          "peak_error_pct": 11.528,
+          "peak_hour_diff": 0
+        },
+        {
+          "date": "2026-11-27",
+          "mape_pct": 8.225,
+          "baseline_mape_pct": 12.732,
+          "peak_error_pct": 5.003,
+          "peak_hour_diff": 0
+        },
+        {
+          "date": "2026-11-28",
+          "mape_pct": 3.35,
+          "baseline_mape_pct": 9.2,
+          "peak_error_pct": 0.536,
+          "peak_hour_diff": -1
+        },
+        {
+          "date": "2026-11-29",
+          "mape_pct": 4.081,
+          "baseline_mape_pct": 5.077,
+          "peak_error_pct": -4.425,
+          "peak_hour_diff": 0
+        },
+        {
+          "date": "2026-11-30",
+          "mape_pct": 3.921,
+          "baseline_mape_pct": 7.065,
+          "peak_error_pct": 0.895,
+          "peak_hour_diff": 0
+        },
+        {
+          "date": "2026-12-01",
+          "mape_pct": 3.601,
+          "baseline_mape_pct": 4.032,
+          "peak_error_pct": 3.169,
+          "peak_hour_diff": 0
+        }
+      ]
+    },
+    "SCE-TAC": {
+      "label": "Southern California Edison area",
+      "complete_days": 56,
+      "skipped_days": [],
+      "backtest_hourly_points": 504,
+      "summary": {
+        "days": 21,
+        "mean_mape_pct": 4.7,
+        "worst_mape_pct": 7.02,
+        "mean_abs_peak_error_pct": 4.68,
+        "peak_hour_within_1h_pct": 33.3,
+        "baseline_mean_mape_pct": 5.61,
+        "beats_baseline_days": 17,
+        "paired_days": 21
+      },
+      "band_low_high": [
+        0.9234,
+        1.0582
+      ],
+      "per_day": [
+        {
+          "date": "2026-11-11",
+          "mape_pct": 3.224,
+          "baseline_mape_pct": 3.747,
+          "peak_error_pct": -1.497,
+          "peak_hour_diff": 4
+        },
+        {
+          "date": "2026-11-12",
+          "mape_pct": 4.977,
+          "baseline_mape_pct": 4.295,
+          "peak_error_pct": -1.629,
+          "peak_hour_diff": 3
+        },
+        {
+          "date": "2026-11-13",
+          "mape_pct": 6.498,
+          "baseline_mape_pct": 3.604,
+          "peak_error_pct": -2.241,
+          "peak_hour_diff": 3
+        },
+        {
+          "date": "2026-11-14",
+          "mape_pct": 5.836,
+          "baseline_mape_pct": 7.027,
+          "peak_error_pct": 5.067,
+          "peak_hour_diff": -3
+        },
+        {
+          "date": "2026-11-15",
+          "mape_pct": 6.208,
+          "baseline_mape_pct": 7.126,
+          "peak_error_pct": 3.864,
+          "peak_hour_diff": 1
+        },
+        {
+          "date": "2026-11-16",
+          "mape_pct": 7.018,
+          "baseline_mape_pct": 7.3,
+          "peak_error_pct": 5.158,
+          "peak_hour_diff": -2
+        },
+        {
+          "date": "2026-11-17",
+          "mape_pct": 3.738,
+          "baseline_mape_pct": 5.876,
+          "peak_error_pct": -0.99,
+          "peak_hour_diff": -2
+        },
+        {
+          "date": "2026-11-18",
+          "mape_pct": 4.073,
+          "baseline_mape_pct": 4.17,
+          "peak_error_pct": -2.988,
+          "peak_hour_diff": 4
+        },
+        {
+          "date": "2026-11-19",
+          "mape_pct": 3.602,
+          "baseline_mape_pct": 5.464,
+          "peak_error_pct": -14.262,
+          "peak_hour_diff": 0
+        },
+        {
+          "date": "2026-11-20",
+          "mape_pct": 5.244,
+          "baseline_mape_pct": 5.561,
+          "peak_error_pct": -2.884,
+          "peak_hour_diff": 1
+        },
+        {
+          "date": "2026-11-21",
+          "mape_pct": 3.825,
+          "baseline_mape_pct": 5.443,
+          "peak_error_pct": -1.945,
+          "peak_hour_diff": 1
+        },
+        {
+          "date": "2026-11-22",
+          "mape_pct": 4.529,
+          "baseline_mape_pct": 5.03,
+          "peak_error_pct": -6.374,
+          "peak_hour_diff": 2
+        },
+        {
+          "date": "2026-11-23",
+          "mape_pct": 3.299,
+          "baseline_mape_pct": 4.995,
+          "peak_error_pct": -3.466,
+          "peak_hour_diff": -1
+        },
+        {
+          "date": "2026-11-24",
+          "mape_pct": 2.521,
+          "baseline_mape_pct": 2.227,
+          "peak_error_pct": -3.965,
+          "peak_hour_diff": -3
+        },
+        {
+          "date": "2026-11-25",
+          "mape_pct": 3.705,
+          "baseline_mape_pct": 3.627,
+          "peak_error_pct": -4.045,
+          "peak_hour_diff": -3
+        },
+        {
+          "date": "2026-11-26",
+          "mape_pct": 5.133,
+          "baseline_mape_pct": 11.521,
+          "peak_error_pct": -10.047,
+          "peak_hour_diff": -3
+        },
+        {
+          "date": "2026-11-27",
+          "mape_pct": 5.834,
+          "baseline_mape_pct": 7.272,
+          "peak_error_pct": 8.798,
+          "peak_hour_diff": 1
+        },
+        {
+          "date": "2026-11-28",
+          "mape_pct": 3.378,
+          "baseline_mape_pct": 5.346,
+          "peak_error_pct": 0.71,
+          "peak_hour_diff": -2
+        },
+        {
+          "date": "2026-11-29",
+          "mape_pct": 5.032,
+          "baseline_mape_pct": 6.755,
+          "peak_error_pct": -1.972,
+          "peak_hour_diff": -3
+        },
+        {
+          "date": "2026-11-30",
+          "mape_pct": 5.921,
+          "baseline_mape_pct": 5.962,
+          "peak_error_pct": -11.183,
+          "peak_hour_diff": 2
+        },
+        {
+          "date": "2026-12-01",
+          "mape_pct": 5.02,
+          "baseline_mape_pct": 5.511,
+          "peak_error_pct": 5.149,
+          "peak_hour_diff": 0
+        }
+      ]
+    },
+    "SDGE-TAC": {
+      "label": "San Diego Gas & Electric area",
+      "complete_days": 56,
+      "skipped_days": [],
+      "backtest_hourly_points": 504,
+      "summary": {
+        "days": 21,
+        "mean_mape_pct": 8.43,
+        "worst_mape_pct": 12.85,
+        "mean_abs_peak_error_pct": 7.74,
+        "peak_hour_within_1h_pct": 23.8,
+        "baseline_mean_mape_pct": 9.09,
+        "beats_baseline_days": 12,
+        "paired_days": 21
+      },
+      "band_low_high": [
+        0.8596,
+        1.0943
+      ],
+      "per_day": [
+        {
+          "date": "2026-11-11",
+          "mape_pct": 8.328,
+          "baseline_mape_pct": 9.469,
+          "peak_error_pct": -5.246,
+          "peak_hour_diff": 3
+        },
+        {
+          "date": "2026-11-12",
+          "mape_pct": 5.651,
+          "baseline_mape_pct": 6.446,
+          "peak_error_pct": -3.194,
+          "peak_hour_diff": -3
+        },
+        {
+          "date": "2026-11-13",
+          "mape_pct": 12.039,
+          "baseline_mape_pct": 11.346,
+          "peak_error_pct": 8.417,
+          "peak_hour_diff": -6
+        },
+        {
+          "date": "2026-11-14",
+          "mape_pct": 7.503,
+          "baseline_mape_pct": 5.33,
+          "peak_error_pct": -13.26,
+          "peak_hour_diff": 6
+        },
+        {
+          "date": "2026-11-15",
+          "mape_pct": 8.025,
+          "baseline_mape_pct": 6.497,
+          "peak_error_pct": -3.1,
+          "peak_hour_diff": 9
+        },
+        {
+          "date": "2026-11-16",
+          "mape_pct": 5.709,
+          "baseline_mape_pct": 8.464,
+          "peak_error_pct": 8.1,
+          "peak_hour_diff": 4
+        },
+        {
+          "date": "2026-11-17",
+          "mape_pct": 9.806,
+          "baseline_mape_pct": 10.074,
+          "peak_error_pct": 10.967,
+          "peak_hour_diff": 6
+        },
+        {
+          "date": "2026-11-18",
+          "mape_pct": 12.364,
+          "baseline_mape_pct": 12.065,
+          "peak_error_pct": 12.517,
+          "peak_hour_diff": 0
+        },
+        {
+          "date": "2026-11-19",
+          "mape_pct": 4.558,
+          "baseline_mape_pct": 6.548,
+          "peak_error_pct": -5.517,
+          "peak_hour_diff": 1
+        },
+        {
+          "date": "2026-11-20",
+          "mape_pct": 7.713,
+          "baseline_mape_pct": 8.975,
+          "peak_error_pct": 4.428,
+          "peak_hour_diff": -3
+        },
+        {
+          "date": "2026-11-21",
+          "mape_pct": 7.625,
+          "baseline_mape_pct": 8.168,
+          "peak_error_pct": 5.217,
+          "peak_hour_diff": -8
+        },
+        {
+          "date": "2026-11-22",
+          "mape_pct": 6.229,
+          "baseline_mape_pct": 4.686,
+          "peak_error_pct": 4.146,
+          "peak_hour_diff": 0
+        },
+        {
+          "date": "2026-11-23",
+          "mape_pct": 7.785,
+          "baseline_mape_pct": 5.885,
+          "peak_error_pct": -8.185,
+          "peak_hour_diff": 4
+        },
+        {
+          "date": "2026-11-24",
+          "mape_pct": 8.661,
+          "baseline_mape_pct": 8.29,
+          "peak_error_pct": -0.813,
+          "peak_hour_diff": 3
+        },
+        {
+          "date": "2026-11-25",
+          "mape_pct": 11.546,
+          "baseline_mape_pct": 8.878,
+          "peak_error_pct": -14.989,
+          "peak_hour_diff": 7
+        },
+        {
+          "date": "2026-11-26",
+          "mape_pct": 4.814,
+          "baseline_mape_pct": 16.54,
+          "peak_error_pct": -12.471,
+          "peak_hour_diff": 0
+        },
+        {
+          "date": "2026-11-27",
+          "mape_pct": 10.823,
+          "baseline_mape_pct": 8.465,
+          "peak_error_pct": 0.156,
+          "peak_hour_diff": -1
+        },
+        {
+          "date": "2026-11-28",
+          "mape_pct": 6.46,
+          "baseline_mape_pct": 7.895,
+          "peak_error_pct": -11.702,
+          "peak_hour_diff": -5
+        },
+        {
+          "date": "2026-11-29",
+          "mape_pct": 12.849,
+          "baseline_mape_pct": 12.956,
+          "peak_error_pct": -11.703,
+          "peak_hour_diff": -5
+        },
+        {
+          "date": "2026-11-30",
+          "mape_pct": 9.621,
+          "baseline_mape_pct": 13.066,
+          "peak_error_pct": -5.453,
+          "peak_hour_diff": -4
+        },
+        {
+          "date": "2026-12-01",
+          "mape_pct": 8.905,
+          "baseline_mape_pct": 10.937,
+          "peak_error_pct": -12.872,
+          "peak_hour_diff": 7
+        }
+      ]
+    },
+    "LADWP": {
+      "label": "Los Angeles Dept. of Water & Power",
+      "complete_days": 56,
+      "skipped_days": [],
+      "backtest_hourly_points": 504,
+      "summary": {
+        "days": 21,
+        "mean_mape_pct": 4.81,
+        "worst_mape_pct": 8.43,
+        "mean_abs_peak_error_pct": 5.18,
+        "peak_hour_within_1h_pct": 90.5,
+        "baseline_mean_mape_pct": 5.44,
+        "beats_baseline_days": 11,
+        "paired_days": 21
+      },
+      "band_low_high": [
+        0.9059,
+        1.0336
+      ],
+      "per_day": [
+        {
+          "date": "2026-11-11",
+          "mape_pct": 3.974,
+          "baseline_mape_pct": 4.47,
+          "peak_error_pct": -8.426,
+          "peak_hour_diff": 2
+        },
+        {
+          "date": "2026-11-12",
+          "mape_pct": 2.024,
+          "baseline_mape_pct": 1.737,
+          "peak_error_pct": -1.659,
+          "peak_hour_diff": 0
+        },
+        {
+          "date": "2026-11-13",
+          "mape_pct": 4.973,
+          "baseline_mape_pct": 4.15,
+          "peak_error_pct": 7.118,
+          "peak_hour_diff": 0
+        },
+        {
+          "date": "2026-11-14",
+          "mape_pct": 8.293,
+          "baseline_mape_pct": 7.446,
+          "peak_error_pct": 7.433,
+          "peak_hour_diff": 0
+        },
+        {
+          "date": "2026-11-15",
+          "mape_pct": 7.011,
+          "baseline_mape_pct": 8.395,
+          "peak_error_pct": 8.651,
+          "peak_hour_diff": 0
+        },
+        {
+          "date": "2026-11-16",
+          "mape_pct": 5.383,
+          "baseline_mape_pct": 7.416,
+          "peak_error_pct": 9.275,
+          "peak_hour_diff": 0
+        },
+        {
+          "date": "2026-11-17",
+          "mape_pct": 8.428,
+          "baseline_mape_pct": 10.282,
+          "peak_error_pct": 10.645,
+          "peak_hour_diff": -1
+        },
+        {
+          "date": "2026-11-18",
+          "mape_pct": 6.062,
+          "baseline_mape_pct": 8.112,
+          "peak_error_pct": 7.667,
+          "peak_hour_diff": 0
+        },
+        {
+          "date": "2026-11-19",
+          "mape_pct": 4.112,
+          "baseline_mape_pct": 4.886,
+          "peak_error_pct": 4.242,
+          "peak_hour_diff": 0
+        },
+        {
+          "date": "2026-11-20",
+          "mape_pct": 4.112,
+          "baseline_mape_pct": 3.886,
+          "peak_error_pct": 0.764,
+          "peak_hour_diff": 0
+        },
+        {
+          "date": "2026-11-21",
+          "mape_pct": 4.663,
+          "baseline_mape_pct": 4.125,
+          "peak_error_pct": 3.304,
+          "peak_hour_diff": 0
+        },
+        {
+          "date": "2026-11-22",
+          "mape_pct": 4.953,
+          "baseline_mape_pct": 3.737,
+          "peak_error_pct": 4.996,
+          "peak_hour_diff": -1
+        },
+        {
+          "date": "2026-11-23",
+          "mape_pct": 5.231,
+          "baseline_mape_pct": 3.335,
+          "peak_error_pct": 8.503,
+          "peak_hour_diff": 0
+        },
+        {
+          "date": "2026-11-24",
+          "mape_pct": 3.877,
+          "baseline_mape_pct": 1.369,
+          "peak_error_pct": 6.748,
+          "peak_hour_diff": 0
+        },
+        {
+          "date": "2026-11-25",
+          "mape_pct": 4.441,
+          "baseline_mape_pct": 1.742,
+          "peak_error_pct": 6.901,
+          "peak_hour_diff": 0
+        },
+        {
+          "date": "2026-11-26",
+          "mape_pct": 3.442,
+          "baseline_mape_pct": 11.769,
+          "peak_error_pct": 3.769,
+          "peak_hour_diff": 2
+        },
+        {
+          "date": "2026-11-27",
+          "mape_pct": 7.679,
+          "baseline_mape_pct": 7.348,
+          "peak_error_pct": 3.708,
+          "peak_hour_diff": 0
+        },
+        {
+          "date": "2026-11-28",
+          "mape_pct": 3.436,
+          "baseline_mape_pct": 5.019,
+          "peak_error_pct": 2.067,
+          "peak_hour_diff": 0
+        },
+        {
+          "date": "2026-11-29",
+          "mape_pct": 1.537,
+          "baseline_mape_pct": 3.363,
+          "peak_error_pct": 0.253,
+          "peak_hour_diff": 0
+        },
+        {
+          "date": "2026-11-30",
+          "mape_pct": 1.852,
+          "baseline_mape_pct": 4.495,
+          "peak_error_pct": -0.393,
+          "peak_hour_diff": 0
+        },
+        {
+          "date": "2026-12-01",
+          "mape_pct": 5.58,
+          "baseline_mape_pct": 7.176,
+          "peak_error_pct": -2.307,
+          "peak_hour_diff": 0
+        }
+      ]
+    }
+  }
+}
