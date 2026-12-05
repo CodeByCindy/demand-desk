@@ -25,6 +25,10 @@ MONTHS = {m: i + 1 for i, m in enumerate(['jan', 'feb', 'mar', 'apr', 'may', 'ju
 WEEKDAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']
 
 def parse_date(q, t0):
+    if 'day after tomorrow' in q: return t0 + timedelta(days=2), 'day after tomorrow'
+    if 'day before yesterday' in q: return t0 - timedelta(days=2), 'day before yesterday'
+    m = re.search(r'\bin (\d{1,2}) days?\b', q)
+    if m: return t0 + timedelta(days=int(m[1])), f'in {m[1]} days'
     if 'tomorrow' in q: return t0 + timedelta(days=1), 'tomorrow'
     if 'yesterday' in q: return t0 - timedelta(days=1), 'yesterday'
     if re.search(r'\btoday\b|\bnow\b|\bright now\b', q): return t0, 'today'

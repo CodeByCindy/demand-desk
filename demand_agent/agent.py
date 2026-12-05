@@ -99,13 +99,15 @@ def after_summary(s, config):
 
 def n_explain(s, config):
     steps = s['steps']; explanation = ''
-    try: explanation = _cfg(config)['writer'].explain(s['facts'])
-    except Exception as e: steps.append({'title': '(AI explanation skipped)', 'detail': f'{type(e).__name__}. The plain summary is shown instead.'})
+    try:
+        w = _cfg(config).get('writer') or LLMWriter()          # build here too: a node may get its own copy of the config
+        explanation = w.explain(s['facts'])
+    except Exception as e: steps.append({'title': '(AI explanation skipped)', 'detail': f'{type(e).__name__}: {str(e)[:140]}. The plain summary is shown instead.'})
     return {'explanation': explanation, 'steps': steps, 'path': s['path'] + ['explain']}
 
 def n_finish(s, config):
     region, target, forecast, curve, peak_h, lo, hi, acc, history, steps, explanation = s['region'], s['target'], s['forecast'], s['curve'], s['peak_h'], s['lo'], s['hi'], s['acc'], s['history'], s['steps'], s.get('explanation', '')
-    steps.append({'title': '6. Write the summary', 'detail': 'An AI model wrote the explanation from the numbers above only.' if explanation else 'Template summary (no AI key found, so no language model was used).'})
+    steps.append({'title': '6. Write the summary', 'detail': 'An AI model wrote the explanation from the numbers above only.' if explanation else 'Template summary (no language-model text was used).'})
     same_week = history.get(target - timedelta(days=7))
     recent = [{'date': str(d), 'peak_mw': round(max(v.values()), 1), 'mean_mw': round(sum(v.values()) / len(v), 1)} for d, v in sorted(history.items())]
     result = {'area': region, 'area_label': REGIONS[region], 'date': str(target), 'weekday': f'{target:%A}', 'curve': curve, 'peak_hour': peak_h, 'peak_mw': round(forecast[peak_h], 1), 'peak_range_mw': [round(forecast[peak_h] * lo), round(forecast[peak_h] * hi)],

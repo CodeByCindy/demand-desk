@@ -95,3 +95,10 @@ class AskWithModel(unittest.TestCase):
     def test_model_cannot_make_up_a_city_forecast(self):
         r, _ = self.ask('forecast electricity for San Jose tomorrow', [{'name': 'city_profile', 'args': {'city': 'San Jose', 'date': '2026-12-03', 'asked_forecast': True}}])
         self.assertFalse(r['supported']); self.assertIn('cannot forecast', r['answer']); self.assertEqual(self.calls, [('PGE-TAC', date(2026, 12, 3))])
+
+class TestDayWords(unittest.TestCase):
+    def test_day_after_tomorrow(self):
+        from datetime import date
+        t0 = date(2026, 12, 5)
+        for q, d in (('peak demand day after tomorrow in the Bay Area?', date(2026, 12, 7)), ('peak demand tomorrow', date(2026, 12, 6)), ('forecast in 3 days', date(2026, 12, 8)), ('the day before yesterday', date(2026, 12, 3))):
+            self.assertEqual(ask.parse_date(' ' + q + ' ', t0)[0], d)
