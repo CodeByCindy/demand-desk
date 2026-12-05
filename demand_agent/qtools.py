@@ -50,7 +50,7 @@ def build_tools(ctx):
         if area not in REGIONS: raise ValueError(f'Unknown grid area {area}')
         target = _day(date) or t0 + timedelta(days=1)
         if not window(target):
-            return {'tool': 'forecast', 'supported': False, 'answer': f'I can forecast from today through the next 7 days ({t0} to {t0 + timedelta(days=7)}). {target} is outside that window, so I did not run a forecast.', 'suggestions': suggest('forecast', {}), 'tool_line': 'Tool: grid forecast (date outside window)'}
+            return {'tool': 'forecast', 'supported': False, 'answer': f'I can forecast from today through the next 7 days ({t0} to {t0 + timedelta(days=7)}). {target} is ' + ('in the past' if target < t0 else 'too far ahead') + ', so I did not run a forecast.' + (' (Past days appear only as recent actuals on the forecast chart.)' if target < t0 else ''), 'suggestions': suggest('forecast', {}), 'tool_line': 'Tool: grid forecast (date outside window)'}
         res = ctx['forecast_fn'](area, target)
         return {'tool': 'forecast', 'supported': True, 'answer': res['summary'], 'result': res, 'suggestions': suggest('forecast', {}), 'tool_line': f'Tool: grid forecast ({REGIONS[area]}, {target})'}
 

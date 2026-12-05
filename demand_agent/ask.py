@@ -29,6 +29,27 @@ def parse_date(q, t0):
     if 'day before yesterday' in q: return t0 - timedelta(days=2), 'day before yesterday'
     m = re.search(r'\bin (\d{1,2}) days?\b', q)
     if m: return t0 + timedelta(days=int(m[1])), f'in {m[1]} days'
+    m = re.search(r'\b(?:in|within) (\d{1,2}) (week|month|year)s?\b', q)
+    n, unit = (int(m[1]), m[2]) if m else (None, None)
+    if re.search(r'\bnext year\b|\ba year from now\b|\bone year from now\b', q): n, unit = 1, 'year'
+    elif re.search(r'\bnext month\b|\ba month from now\b', q): n, unit = 1, 'month'
+    elif re.search(r'\bnext week\b|\ba week from now\b', q): n, unit = 1, 'week'
+    m = re.search(r'\b(\d{1,2}) (day|week|month|year)s? ago\b', q)
+    back = (int(m[1]), m[2]) if m else None
+    if re.search(r'\blast year\b|\ba year ago\b', q): back = (1, 'year')
+    elif re.search(r'\blast month\b|\ba month ago\b', q): back = (1, 'month')
+    elif re.search(r'\blast week\b|\ba week ago\b', q): back = (1, 'week')
+    if back:
+        k, u = back
+        if u == 'year':
+            try: return t0.replace(year=t0.year - k), f'{k} year(s) ago'
+            except ValueError: return t0.replace(year=t0.year - k, day=28), f'{k} year(s) ago'
+        return t0 - timedelta(days={'day': 1, 'week': 7, 'month': 30}[u] * k), f'{k} {u}(s) ago'
+    if unit == 'year':
+        try: return t0.replace(year=t0.year + n), f'{n} year(s) ahead'
+        except ValueError: return t0.replace(year=t0.year + n, day=28), f'{n} year(s) ahead'
+    if unit == 'month': return t0 + timedelta(days=30 * n), f'about {n} month(s) ahead'
+    if unit == 'week': return t0 + timedelta(days=7 * n), f'{n} week(s) ahead'
     if 'tomorrow' in q: return t0 + timedelta(days=1), 'tomorrow'
     if 'yesterday' in q: return t0 - timedelta(days=1), 'yesterday'
     if re.search(r'\btoday\b|\bnow\b|\bright now\b', q): return t0, 'today'

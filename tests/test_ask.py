@@ -102,3 +102,27 @@ class TestDayWords(unittest.TestCase):
         t0 = date(2026, 12, 5)
         for q, d in (('peak demand day after tomorrow in the Bay Area?', date(2026, 12, 7)), ('peak demand tomorrow', date(2026, 12, 6)), ('forecast in 3 days', date(2026, 12, 8)), ('the day before yesterday', date(2026, 12, 3))):
             self.assertEqual(ask.parse_date(' ' + q + ' ', t0)[0], d)
+
+class TestFarDates(unittest.TestCase):
+    def test_far_future_phrases_are_dates_outside_the_window(self):
+        from datetime import date
+        t0 = date(2026, 12, 5)
+        for q, d in (('peak demand same day next year in the Bay Area?', date(2027, 12, 5)), ('forecast next month', date(2027, 1, 4)), ('forecast in 2 weeks', date(2026, 12, 19))):
+            self.assertEqual(ask.parse_date(' ' + q + ' ', t0)[0], d)
+    def test_next_year_question_is_declined_not_answered_for_tomorrow(self):
+        m = Memory(Path(tempfile.mkdtemp()) / 'm.db'); calls = []
+        with patch.object(ask, 'get_chat_model', return_value=None):
+            r = ask.answer('What is the forecast peak demand same day next year in the Bay Area?', m, lambda region, target: calls.append((region, target)) or {'summary': 'x', 'area_label': region}, date(2026, 12, 5))
+        self.assertEqual(calls, []); self.assertIn('too far ahead', r['answer']); self.assertIn('2027-12-05', r['answer'])
+
+class TestPastDates(unittest.TestCase):
+    def test_past_phrases(self):
+        from datetime import date
+        t0 = date(2026, 12, 5)
+        for q, d in (('same day last year in the Bay Area', date(2025, 12, 5)), ('forecast 2 weeks ago', date(2026, 11, 21)), ('demand last month', date(2026, 11, 5)), ('3 days ago', date(2026, 12, 2))):
+            self.assertEqual(ask.parse_date(' ' + q + ' ', t0)[0], d)
+    def test_last_year_is_declined(self):
+        m = Memory(Path(tempfile.mkdtemp()) / 'm.db'); calls = []
+        with patch.object(ask, 'get_chat_model', return_value=None):
+            r = ask.answer('What is the forecast peak demand same day last year in the Bay Area?', m, lambda region, target: calls.append((region, target)) or {'summary': 'x', 'area_label': region}, date(2026, 12, 5))
+        self.assertEqual(calls, []); self.assertIn('in the past', r['answer']); self.assertIn('2025-12-05', r['answer'])
