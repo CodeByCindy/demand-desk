@@ -30,7 +30,7 @@ def n_plan(s, config):
     t0 = today(); region = s['region']
     if region not in REGIONS: raise InputError('Choose a supported area')
     target = s.get('target') or t0 + timedelta(days=1)
-    if not t0 <= target <= t0 + timedelta(days=7): raise InputError('Choose a date from today to 7 days ahead')
+    if not t0 <= target <= t0 + timedelta(days=30): raise InputError('Choose a date from today to 30 days ahead')
     providers.set_deadline(420)
     steps = [{'title': '1. Plan', 'detail': f'Forecast {REGIONS[region]} for {target:%A %b %d, %Y}. Method: average the same hour on the same weekday over the last 4 weeks (newest weighted most). Needs about {HISTORY_DAYS} days of actual demand.'}]
     return {'t0': t0, 'target': target, 'steps': steps, 'path': ['plan']}
@@ -89,6 +89,7 @@ def n_summary(s, config):
     text = (f'{target:%A %b %d}: expected peak about {mw(forecast[peak_h])} around {fmt_hour(peak_h)} (typical range {mw(forecast[peak_h] * lo)} to {mw(forecast[peak_h] * hi)}). '
             f'Over the last {acc["days"]} days this method was off by {acc["mean_mape_pct"]}% per hour on average' + (f', versus {base}% for repeating the same day last week.' if base is not None else '.') +
             (f' CAISO\'s own {cmp["market"]} forecast peaks at {mw(cmp["published_peak_mw"])} around {fmt_hour(cmp["published_peak_hour"])}.' if cmp else ' CAISO has not published a forecast for this date yet.') + ' Temperature is not used.')
+    if target > s['t0'] + timedelta(days=7): text += ' This date is more than 7 days ahead: the accuracy figures above were measured for next-day forecasts, so treat this as a rough estimate.'; facts['beyond_7_days'] = True
     return {'peak_h': peak_h, 'curve': curve, 'facts': facts, 'text': text, 'path': s['path'] + ['summary']}
 
 def after_summary(s, config):
@@ -110,7 +111,13 @@ def n_finish(s, config):
     steps.append({'title': '6. Write the summary', 'detail': 'An AI model wrote the explanation from the numbers above only.' if explanation else 'Template summary (no language-model text was used).'})
     same_week = history.get(target - timedelta(days=7))
     recent = [{'date': str(d), 'peak_mw': round(max(v.values()), 1), 'mean_mw': round(sum(v.values()) / len(v), 1)} for d, v in sorted(history.items())]
-    result = {'area': region, 'area_label': REGIONS[region], 'date': str(target), 'weekday': f'{target:%A}', 'curve': curve, 'peak_hour': peak_h, 'peak_mw': round(forecast[peak_h], 1), 'peak_range_mw': [round(forecast[peak_h] * lo), round(forecast[peak_h] * hi)],
+    period = []
+    for k in range(max((target - s['t0']).days, 6) + 1):
+        d = s['t0'] + timedelta(days=k)
+        try: f, _ = model.predict(history, d)
+        except model.NotEnoughHistory: continue
+        pk = max(f.values()); period.append({'date': str(d), 'weekday': f'{d:%a}', 'peak_mw': round(pk, 1), 'mean_mw': round(sum(f.values()) / len(f), 1), 'low': round(pk * lo, 1), 'high': round(pk * hi, 1)})
+    result = {'period': period, 'area': region, 'area_label': REGIONS[region], 'date': str(target), 'weekday': f'{target:%A}', 'curve': curve, 'peak_hour': peak_h, 'peak_mw': round(forecast[peak_h], 1), 'peak_range_mw': [round(forecast[peak_h] * lo), round(forecast[peak_h] * hi)],
               'last_week_curve': None if not same_week else [{'hour': h, 'mw': round(same_week[h], 1)} for h in sorted(same_week)], 'published': s['cmp'], 'energy': s['energy'], 'accuracy': acc, 'accuracy_days': s['results'], 'history': recent, 'summary': s['text'],
               'explanation': explanation, 'mode': 'AI-written explanation' if explanation else 'template summary', 'steps': steps, 'sources': s['sources'], 'model': s['why'], 'engine': 'LangGraph: ' + ' > '.join(s['path'] + ['finish']),
               'limits': 'This is a statistical baseline from past demand and the calendar. It does not use temperature or other drivers. CAISO\'s forecast may be better; the accuracy numbers above show how this method has actually done. The busiest hour is the hardest part to call when demand is flat through the day.'}

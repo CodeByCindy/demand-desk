@@ -70,6 +70,12 @@ class Memory:
             vecs = self.embedder.embed([r['title'] + '. ' + r['body'] for r in rows])
             self.db.executemany('INSERT OR REPLACE INTO vectors VALUES(?,?,?)', [(r['id'], self.embedder.name, json.dumps(v)) for r, v in zip(rows, vecs)]); self.db.commit()
     def search(self, query, k=3, min_score=0.05):
+        try: return self._search(query, k, min_score)
+        except Exception:
+            if isinstance(self.embedder, TfidfEmbedder): raise
+            self.embedder = TfidfEmbedder()          # embedding service failed (bad key, no credit, offline): fall back to local TF-IDF search
+            return self._search(query, k, min_score)
+    def _search(self, query, k=3, min_score=0.05):
         notes = self.db.execute('SELECT key,kind,title,body FROM notes').fetchall()
         texts = [r['title'] + '. ' + r['title'] + '. ' + r['body'] for r in notes]          # title counted twice
         if isinstance(self.embedder, TfidfEmbedder):

@@ -61,7 +61,7 @@ The gain is modest. Peak *hour* was found within 1 hour on only 29% of days for 
 - **Forecast log** (`memory/memory.db`, SQLite): every forecast is saved as issued. When its day has passed, the agent fetches the actual demand, records the real error, and writes itself a short lesson note. Exact numbers, no vectors.
 - **Text memory with vector search**: project notes (`demand_agent/knowledge.py`) and the lesson notes are searched by similarity. By default this uses a free local TF-IDF vector index: it matches shared words, not true meaning. If `OPENAI_API_KEY` is set it uses OpenAI embeddings (`text-embedding-3-small`) and the search becomes semantic. The page shows each note's similarity score.
 - **Ask a question** (`demand_agent/ask.py`): free text such as "What is the forecast of the highest electricity demand today in the Bay Area?". The agent works out the area and day, searches its notes, runs the forecast when it can, and says plainly when it cannot. Example: no public source reports demand by city, so a "highest city" question gets the PG&E-area forecast plus an explanation, never an invented city ranking.
-- Area names map to CAISO reporting areas (Bay Area to PG&E, San Diego to SDG&E, and so on). Forecasts cover today through 7 days ahead.
+- Area names map to CAISO reporting areas (Bay Area to PG&E, San Diego to SDG&E, and so on). Forecasts cover today through 30 days ahead.
 
 
 ## City view and city/county tools

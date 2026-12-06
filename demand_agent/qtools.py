@@ -41,16 +41,16 @@ def _category(name):
 
 def build_tools(ctx):
     """ctx: {'memory': Memory, 'forecast_fn': callable(region, date) -> result, 't0': date}"""
-    t0 = ctx['t0']; window = lambda d: t0 <= d <= t0 + timedelta(days=7)
+    t0 = ctx['t0']; window = lambda d: t0 <= d <= t0 + timedelta(days=30)
 
     class ForecastArgs(BaseModel):
         area: str = Field('CA ISO-TAC', description='Grid area code: "CA ISO-TAC" (whole California ISO), "PGE-TAC" (PG&E, covers the Bay Area), "SCE-TAC" (Southern California Edison), "SDGE-TAC" (San Diego), "LADWP" (city of Los Angeles)')
-        date: Optional[str] = Field(None, description='ISO date YYYY-MM-DD, today through 7 days ahead. Omit for tomorrow.')
+        date: Optional[str] = Field(None, description='ISO date YYYY-MM-DD, today through 30 days ahead. Omit for tomorrow.')
     def forecast_grid(area='CA ISO-TAC', date=None):
         if area not in REGIONS: raise ValueError(f'Unknown grid area {area}')
         target = _day(date) or t0 + timedelta(days=1)
         if not window(target):
-            return {'tool': 'forecast', 'supported': False, 'answer': f'I can forecast from today through the next 7 days ({t0} to {t0 + timedelta(days=7)}). {target} is ' + ('in the past' if target < t0 else 'too far ahead') + ', so I did not run a forecast.' + (' (Past days appear only as recent actuals on the forecast chart.)' if target < t0 else ''), 'suggestions': suggest('forecast', {}), 'tool_line': 'Tool: grid forecast (date outside window)'}
+            return {'tool': 'forecast', 'supported': False, 'answer': f'I can forecast from today through the next 30 days ({t0} to {t0 + timedelta(days=30)}). {target} is ' + ('in the past' if target < t0 else 'too far ahead') + ', so I did not run a forecast.' + (' (Past days appear only as recent actuals on the forecast chart.)' if target < t0 else ''), 'suggestions': suggest('forecast', {}), 'tool_line': 'Tool: grid forecast (date outside window)'}
         res = ctx['forecast_fn'](area, target)
         return {'tool': 'forecast', 'supported': True, 'answer': res['summary'], 'result': res, 'suggestions': suggest('forecast', {}), 'tool_line': f'Tool: grid forecast ({REGIONS[area]}, {target})'}
 
@@ -74,7 +74,7 @@ def build_tools(ctx):
             if target and window(target):
                 res = ctx['forecast_fn']('PGE-TAC', target); out['result'] = res
                 txt = lead + f', plus the forecast for the PG&E grid area on {target:%A %b %d}. ' + txt + ' Grid forecast: ' + res['summary'] + ' Open the City view to see the ranking scaled to that day (an estimate).'
-            else: txt = lead + (f'. {target} is outside the 7-day forecast window, so no grid forecast was run. ' if target else '. ') + txt
+            else: txt = lead + (f'. {target} is outside the 30-day forecast window, so no grid forecast was run. ' if target else '. ') + txt
         out['answer'] = txt; return out
 
     class ProfileArgs(BaseModel):
@@ -116,10 +116,10 @@ def build_tools(ctx):
     def search_notes(query):
         notes = ctx['memory'].search(query, k=3); best = notes[0] if notes and notes[0]['score'] >= 0.12 else None
         return {'tool': 'notes', 'supported': bool(best), 'tool_line': 'Tool: notes search (vector similarity)', 'suggestions': suggest('notes', {}),
-                'answer': best['body'] if best else 'I do not have a note on that. I can forecast grid-area demand for the next 7 days, rank Bay Area cities by past electricity use, show county trends, and explain how the forecast works.'}
+                'answer': best['body'] if best else 'I do not have a note on that. I can forecast grid-area demand for the next 30 days, rank Bay Area cities by past electricity use, show county trends, and explain how the forecast works.'}
 
     mk = lambda fn, name, desc, schema: StructuredTool.from_function(func=fn, name=name, description=desc, args_schema=schema)
-    return [mk(forecast_grid, 'forecast_grid', 'Forecast hourly electricity demand and the peak for a California grid area (not a city) for today through 7 days ahead.', ForecastArgs),
+    return [mk(forecast_grid, 'forecast_grid', 'Forecast hourly electricity demand and the peak for a California grid area (not a city) for today through 30 days ahead.', ForecastArgs),
             mk(city_ranking, 'city_ranking', 'Rank Bay Area cities (or cities in one Bay Area county) by PAST electricity use for a building category. Use for "which city uses the most" questions, including when the user wrongly asks for a city forecast.', RankArgs),
             mk(city_profile, 'city_profile', 'Show one Bay Area city\'s PAST electricity use by building category and its rank.', ProfileArgs),
             mk(county_trend, 'county_trend', 'Show how a California county\'s annual electricity use changed over past years (1990-2024).', TrendArgs),

@@ -37,7 +37,7 @@ def do_forecast(region, target):
 def do_city_view(args):
     """Past city data for an area/category/year. With a forecast date, also run the grid forecast and scale the numbers (an estimate)."""
     target = date.fromisoformat(args['date']) if args.get('date') else None
-    if target and not today() <= target <= today() + timedelta(days=7): raise ValueError('Choose a date from today to 7 days ahead')
+    if target and not today() <= target <= today() + timedelta(days=30): raise ValueError('Choose a date from today to 30 days ahead')
     ratio, fc, note = None, None, None
     if target:
         if not LOCK.acquire(blocking=False): raise BlockingIOError('A forecast is already running. Please wait.')
@@ -60,9 +60,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urlparse(self.path).path
         if path == '/': self.reply(200, (ROOT / 'static/index.html').read_text(), 'text/html')
-        elif path == '/api/config': self.reply(200, {'regions': REGIONS, 'region': REGION, 'default_date': str(default_date()), 'min_date': str(today()), 'max_date': str(today() + timedelta(days=7)), 'suggestions': ask.starter_questions(), 'area_map': cities.area_map(), 'stack': stack_status()})
+        elif path == '/api/config': self.reply(200, {'regions': REGIONS, 'region': REGION, 'default_date': str(default_date()), 'min_date': str(today()), 'max_date': str(today() + timedelta(days=30)), 'suggestions': ask.starter_questions(), 'area_map': cities.area_map(), 'stack': stack_status()})
         elif path == '/api/city-config': self.reply(200, {'areas': cities.areas(), 'categories': cities.categories(), 'years': cities.years(), 'category': cities.default_category(), 'year': cities.years()[-1], 'outlines': cities.outlines(),
-                                                          'min_date': str(today()), 'max_date': str(today() + timedelta(days=7)), 'default_date': str(default_date())})
+                                                          'min_date': str(today()), 'max_date': str(today() + timedelta(days=30)), 'default_date': str(default_date())})
         elif path == '/api/log': self.reply(200, {'log': MEM.log(30), 'regions': REGIONS})
         else: self.reply(404, {'error': 'Not found'})
     def do_POST(self):

@@ -50,7 +50,7 @@ class Ask(unittest.TestCase):
         self.assertEqual(self.calls, [('SDGE-TAC', T + timedelta(days=1))]); self.assertTrue(r['result'])
 
     def test_out_of_window_and_knowledge(self):
-        r = ask.answer('forecast dec 25 california', self.m, self.fn, T); self.assertEqual(self.calls, []); self.assertIn('next 7 days', r['answer'])
+        r = ask.answer('forecast jan 25 california', self.m, self.fn, T); self.assertEqual(self.calls, []); self.assertIn('next 30 days', r['answer'])
         r = ask.answer('What is a GWh?', self.m, self.fn, T); self.assertIn('gigawatt', r['answer']); self.assertEqual(self.calls, [])
         r = ask.answer('how accurate is the forecast', self.m, self.fn, T); self.assertIn('baseline', r['answer'])
     def test_places_outside_coverage_are_refused_not_answered_with_california(self):

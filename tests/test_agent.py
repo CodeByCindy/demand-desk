@@ -34,9 +34,15 @@ class AgentTests(unittest.TestCase):
             def explain(self, facts): raise RuntimeError('x')
         r = self.run_it(writer=Bad()); self.assertEqual(r['mode'], 'template summary')
 
+    def test_period_trend_covers_week_and_far_date(self):
+        r = self.run_it(target=T + timedelta(days=20))
+        self.assertEqual(len(r['period']), 21); self.assertEqual(r['period'][0]['date'], str(T)); self.assertEqual(r['period'][-1]['date'], str(T + timedelta(days=20)))
+        self.assertTrue(all(p['low'] <= p['high'] for p in r['period'])); self.assertIn('more than 7 days', r['summary'])
+        self.assertGreaterEqual(len(self.run_it()['period']), 7)
+
     def test_rejects_bad_inputs_and_too_little_data(self):
         with self.assertRaises(agent.InputError): agent.run_forecast(region='Nowhere')
-        with self.assertRaises(agent.InputError): agent.run_forecast(target=T + timedelta(days=30))
+        with self.assertRaises(agent.InputError): agent.run_forecast(target=T + timedelta(days=31))
         with patch.object(providers, 'fetch', make_fetch(T, lambda d, h: demand(d, h), None, tuple(T - timedelta(days=i) for i in range(1, 40)))):
             with self.assertRaises(providers.DataUnavailable): agent.run_forecast(use_llm=False)
     def test_langgraph_structure_and_path(self):
