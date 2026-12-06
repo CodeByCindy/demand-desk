@@ -12,6 +12,7 @@ from langgraph.graph import StateGraph, START, END
 
 HISTORY_DAYS = 56          # eight weeks of actual demand
 BACKTEST_DAYS = 21
+PAST_DAYS = 28            # past days that can be replayed against what really happened
 
 class InputError(ValueError): pass
 
@@ -30,7 +31,7 @@ def n_plan(s, config):
     t0 = today(); region = s['region']
     if region not in REGIONS: raise InputError('Choose a supported area')
     target = s.get('target') or t0 + timedelta(days=1)
-    if not t0 <= target <= t0 + timedelta(days=30): raise InputError('Choose a date from today to 30 days ahead')
+    if not t0 - timedelta(days=PAST_DAYS) <= target <= t0 + timedelta(days=30): raise InputError(f'Choose a date from {PAST_DAYS} days ago to 30 days ahead')
     providers.set_deadline(420)
     steps = [{'title': '1. Plan', 'detail': f'Forecast {REGIONS[region]} for {target:%A %b %d, %Y}. Method: average the same hour on the same weekday over the last 4 weeks (newest weighted most). Needs about {HISTORY_DAYS} days of actual demand.'}]
     return {'t0': t0, 'target': target, 'steps': steps, 'path': ['plan']}
@@ -53,7 +54,7 @@ def n_forecast(s, config):
     return {'forecast': forecast, 'why': why, 'hours': sorted(forecast), 'steps': steps, 'path': s['path'] + ['forecast']}
 
 def n_check(s, config):
-    results, errors = model.rolling_backtest(s['history'], BACKTEST_DAYS)
+    results, errors = model.rolling_backtest({d: v for d, v in s['history'].items() if d < s['target']}, BACKTEST_DAYS)
     if len(errors) < 100: raise DataUnavailable('Not enough recent days to measure how accurate the method has been.')
     lo, hi = model.band(errors); acc = model.summarize(results); base = acc['baseline_mean_mape_pct']; steps = s['steps']
     steps.append({'title': '4. Check itself (accuracy over recent days)', 'detail': f'Re-ran the method on each of the last {acc["days"]} days using only earlier data. Average hourly error {acc["mean_mape_pct"]}%'
@@ -89,6 +90,15 @@ def n_summary(s, config):
     text = (f'{target:%A %b %d}: expected peak about {mw(forecast[peak_h])} around {fmt_hour(peak_h)} (typical range {mw(forecast[peak_h] * lo)} to {mw(forecast[peak_h] * hi)}). '
             f'Over the last {acc["days"]} days this method was off by {acc["mean_mape_pct"]}% per hour on average' + (f', versus {base}% for repeating the same day last week.' if base is not None else '.') +
             (f' CAISO\'s own {cmp["market"]} forecast peaks at {mw(cmp["published_peak_mw"])} around {fmt_hour(cmp["published_peak_hour"])}.' if cmp else ' CAISO has not published a forecast for this date yet.') + ' Temperature is not used.')
+    actual = s['history'].get(target) if target < s['t0'] else None
+    if actual:
+        ah = [h for h in hours if h in actual and actual[h] > 0]; apk = max(actual, key=actual.get)
+        hourly = st.mean(abs(actual[h] - forecast[h]) / actual[h] * 100 for h in ah) if ah else None
+        pk_err = (forecast[peak_h] - actual[apk]) / actual[apk] * 100
+        text = (f'{target:%A %b %d} (a past day): the actual peak was {mw(actual[apk])} around {fmt_hour(apk)}. Using only days before it, this method would have forecast {mw(forecast[peak_h])} around {fmt_hour(peak_h)}, '
+                f'so the peak was off by {pk_err:+.1f}%' + (f' and the average hourly miss was {hourly:.1f}%.' if hourly is not None else '.') +
+                (f' CAISO\'s own {cmp["market"]} forecast peaked at {mw(cmp["published_peak_mw"])} around {fmt_hour(cmp["published_peak_hour"])}.' if cmp else ' CAISO\'s own forecast for this day was not available.') + ' Temperature is not used.')
+        facts['past_day_check'] = {'actual_peak_mw': round(actual[apk]), 'forecast_peak_mw': round(forecast[peak_h]), 'peak_error_pct': round(pk_err, 1)}
     if target > s['t0'] + timedelta(days=7): text += ' This date is more than 7 days ahead: the accuracy figures above were measured for next-day forecasts, so treat this as a rough estimate.'; facts['beyond_7_days'] = True
     return {'peak_h': peak_h, 'curve': curve, 'facts': facts, 'text': text, 'path': s['path'] + ['summary']}
 
@@ -111,13 +121,14 @@ def n_finish(s, config):
     steps.append({'title': '6. Write the summary', 'detail': 'An AI model wrote the explanation from the numbers above only.' if explanation else 'Template summary (no language-model text was used).'})
     same_week = history.get(target - timedelta(days=7))
     recent = [{'date': str(d), 'peak_mw': round(max(v.values()), 1), 'mean_mw': round(sum(v.values()) / len(v), 1)} for d, v in sorted(history.items())]
+    is_past = target < s['t0']; actual_day = history.get(target) if is_past else None
     period = []
-    for k in range(max((target - s['t0']).days, 6) + 1):
+    for k in (range(max((target - s['t0']).days, 6) + 1) if not is_past else []):
         d = s['t0'] + timedelta(days=k)
         try: f, _ = model.predict(history, d)
         except model.NotEnoughHistory: continue
         pk = max(f.values()); period.append({'date': str(d), 'weekday': f'{d:%a}', 'peak_mw': round(pk, 1), 'mean_mw': round(sum(f.values()) / len(f), 1), 'low': round(pk * lo, 1), 'high': round(pk * hi, 1)})
-    result = {'period': period, 'area': region, 'area_label': REGIONS[region], 'date': str(target), 'weekday': f'{target:%A}', 'curve': curve, 'peak_hour': peak_h, 'peak_mw': round(forecast[peak_h], 1), 'peak_range_mw': [round(forecast[peak_h] * lo), round(forecast[peak_h] * hi)],
+    result = {'is_past': is_past, 'actual_curve': None if not actual_day else [{'hour': h, 'mw': round(actual_day[h], 1)} for h in sorted(actual_day)], 'period': period, 'area': region, 'area_label': REGIONS[region], 'date': str(target), 'weekday': f'{target:%A}', 'curve': curve, 'peak_hour': peak_h, 'peak_mw': round(forecast[peak_h], 1), 'peak_range_mw': [round(forecast[peak_h] * lo), round(forecast[peak_h] * hi)],
               'last_week_curve': None if not same_week else [{'hour': h, 'mw': round(same_week[h], 1)} for h in sorted(same_week)], 'published': s['cmp'], 'energy': s['energy'], 'accuracy': acc, 'accuracy_days': s['results'], 'history': recent, 'summary': s['text'],
               'explanation': explanation, 'mode': 'AI-written explanation' if explanation else 'template summary', 'steps': steps, 'sources': s['sources'], 'model': s['why'], 'engine': 'LangGraph: ' + ' > '.join(s['path'] + ['finish']),
               'limits': 'This is a statistical baseline from past demand and the calendar. It does not use temperature or other drivers. CAISO\'s forecast may be better; the accuracy numbers above show how this method has actually done. The busiest hour is the hardest part to call when demand is flat through the day.'}

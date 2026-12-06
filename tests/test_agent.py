@@ -40,6 +40,12 @@ class AgentTests(unittest.TestCase):
         self.assertTrue(all(p['low'] <= p['high'] for p in r['period'])); self.assertIn('more than 7 days', r['summary'])
         self.assertGreaterEqual(len(self.run_it()['period']), 7)
 
+    def test_past_day_replay_shows_actual_and_forecast(self):
+        r = self.run_it(target=T - timedelta(days=10))
+        self.assertTrue(r['is_past']); self.assertEqual(len(r['actual_curve']), 24); self.assertEqual(r['period'], [])
+        self.assertIn('a past day', r['summary']); self.assertIn('actual peak', r['summary'])
+        with self.assertRaises(agent.InputError): agent.run_forecast(target=T - timedelta(days=29))
+
     def test_rejects_bad_inputs_and_too_little_data(self):
         with self.assertRaises(agent.InputError): agent.run_forecast(region='Nowhere')
         with self.assertRaises(agent.InputError): agent.run_forecast(target=T + timedelta(days=31))

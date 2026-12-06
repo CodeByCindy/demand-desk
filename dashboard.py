@@ -29,7 +29,7 @@ def do_forecast(region, target):
     try: MEM.resolve_pending(providers.load_actuals)
     except Exception: pass
     r = run_forecast(region, target, use_llm=True)
-    MEM.log_forecast(r)
+    if not r.get('is_past'): MEM.log_forecast(r)      # a replay of a past day is not an as-issued forecast
     r['related_notes'] = MEM.search(f"{r['area_label']} {r['weekday']} {day_kind(target)} forecast error accuracy", k=3)
     _FC[(region, target)] = (time.time(), r)
     return r
@@ -60,7 +60,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urlparse(self.path).path
         if path == '/': self.reply(200, (ROOT / 'static/index.html').read_text(), 'text/html')
-        elif path == '/api/config': self.reply(200, {'regions': REGIONS, 'region': REGION, 'default_date': str(default_date()), 'min_date': str(today()), 'max_date': str(today() + timedelta(days=30)), 'suggestions': ask.starter_questions(), 'area_map': cities.area_map(), 'stack': stack_status()})
+        elif path == '/api/config': self.reply(200, {'regions': REGIONS, 'region': REGION, 'default_date': str(default_date()), 'min_date': str(today() - timedelta(days=28)), 'max_date': str(today() + timedelta(days=30)), 'suggestions': ask.starter_questions(), 'area_map': cities.area_map(), 'stack': stack_status()})
         elif path == '/api/city-config': self.reply(200, {'areas': cities.areas(), 'categories': cities.categories(), 'years': cities.years(), 'category': cities.default_category(), 'year': cities.years()[-1], 'outlines': cities.outlines(),
                                                           'min_date': str(today()), 'max_date': str(today() + timedelta(days=30)), 'default_date': str(default_date())})
         elif path == '/api/log': self.reply(200, {'log': MEM.log(30), 'regions': REGIONS})

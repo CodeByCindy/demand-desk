@@ -41,16 +41,16 @@ def _category(name):
 
 def build_tools(ctx):
     """ctx: {'memory': Memory, 'forecast_fn': callable(region, date) -> result, 't0': date}"""
-    t0 = ctx['t0']; window = lambda d: t0 <= d <= t0 + timedelta(days=30)
+    t0 = ctx['t0']; window = lambda d: t0 - timedelta(days=28) <= d <= t0 + timedelta(days=30)
 
     class ForecastArgs(BaseModel):
         area: str = Field('CA ISO-TAC', description='Grid area code: "CA ISO-TAC" (whole California ISO), "PGE-TAC" (PG&E, covers the Bay Area), "SCE-TAC" (Southern California Edison), "SDGE-TAC" (San Diego), "LADWP" (city of Los Angeles)')
-        date: Optional[str] = Field(None, description='ISO date YYYY-MM-DD, today through 30 days ahead. Omit for tomorrow.')
+        date: Optional[str] = Field(None, description='ISO date YYYY-MM-DD, from 28 days ago (a replay checked against actual demand) through 30 days ahead. Omit for tomorrow.')
     def forecast_grid(area='CA ISO-TAC', date=None):
         if area not in REGIONS: raise ValueError(f'Unknown grid area {area}')
         target = _day(date) or t0 + timedelta(days=1)
         if not window(target):
-            return {'tool': 'forecast', 'supported': False, 'answer': f'I can forecast from today through the next 30 days ({t0} to {t0 + timedelta(days=30)}). {target} is ' + ('in the past' if target < t0 else 'too far ahead') + ', so I did not run a forecast.' + (' (Past days appear only as recent actuals on the forecast chart.)' if target < t0 else ''), 'suggestions': suggest('forecast', {}), 'tool_line': 'Tool: grid forecast (date outside window)'}
+            return {'tool': 'forecast', 'supported': False, 'answer': f'I can cover dates from 28 days ago (compared with what really happened) through 30 days ahead ({t0 - timedelta(days=28)} to {t0 + timedelta(days=30)}). {target} is ' + ('in the past' if target < t0 else 'too far ahead') + ', so I did not run a forecast.' + ('' if target < t0 else ''), 'suggestions': suggest('forecast', {}), 'tool_line': 'Tool: grid forecast (date outside window)'}
         res = ctx['forecast_fn'](area, target)
         return {'tool': 'forecast', 'supported': True, 'answer': res['summary'], 'result': res, 'suggestions': suggest('forecast', {}), 'tool_line': f'Tool: grid forecast ({REGIONS[area]}, {target})'}
 
