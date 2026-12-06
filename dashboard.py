@@ -92,7 +92,7 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
 
 if __name__ == '__main__':
-    p = argparse.ArgumentParser(); p.add_argument('--port', type=int, default=int(os.getenv('PORT', 8790))); p.add_argument('--host', default=os.getenv('HOST', '127.0.0.1')); a = p.parse_args()
+    p = argparse.ArgumentParser(); p.add_argument('--port', type=int, default=int(os.getenv('PORT', 8790))); p.add_argument('--host', default=os.getenv('HOST') or ('0.0.0.0' if os.getenv('PORT') else '127.0.0.1')); a = p.parse_args()
     k = stack_status(); print(f'Demand Desk (simple): http://{a.host}:{a.port}/   Ctrl+C to stop')
     print(f'  Framework: {k["framework"]}  |  Model: {k["model"] or "none (rules + template text)"}  |  LangSmith tracing: ' + (f'on, project "{k["project"]}"' if k['tracing'] else 'off'))
     ThreadingHTTPServer((a.host, a.port), Handler).serve_forever()
