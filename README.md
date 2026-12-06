@@ -2,15 +2,14 @@
 
 Capstone project for the Emeritus *Agentic AI Program*. An AI agent that forecasts electricity demand for five California grid areas (from public CAISO data) and shows past electricity use for 101 Bay Area cities. Built with **LangGraph**, **LangChain** and **LangSmith**.
 
-![Forecast tab](docs/screenshots/forecast_full.png)
+**Presentation video (about 10 minutes):** [docs/Demand-Desk-PresentationRecord.mp4](docs/Demand-Desk-PresentationRecord.mp4)  
+**Slides (PDF):** [docs/Demand-Desk-Capstone-Presentation.pdf](docs/Demand-Desk-Capstone-Presentation.pdf)
 
 ## Architecture
 
-![Architecture](docs/architecture.png)
-
 Two LangGraph graphs: a question graph (guard > route > run tool > finish) and a forecast graph (plan > get past demand > forecast > check itself > compare with CAISO > summary). The language model only chooses the tool; tools compute every number.
 
-**Honest limits.** No public source reports electricity demand by city for a day, so the City view shows *past* data and any city number for a future day is a labeled estimate. The forecast model does not use temperature. See "Honest limits" and "Measured accuracy" below. Screenshots in `docs/screenshots/` were taken from real saved CAISO data (December 2, 2026), with no AI key set (template text).
+**Honest limits.** No public source reports electricity demand by city for a day, so the City view shows *past* data and any city number for a future day is a labeled estimate. The forecast model does not use temperature. See "Honest limits" and "Measured accuracy" below..
 
 ## Quick start (Mac, Python 3.10+)
 
@@ -32,7 +31,7 @@ Rolling 21-day test on real CAISO OASIS data saved on 2026-12-02 (each day forec
 | San Diego Gas & Electric | 8.43% | 9.09% | 12 of 21 |
 | LA Water and Power | 4.81% | 5.44% | 11 of 21 |
 
-The gain is modest. Peak *hour* was found within 1 hour on only 29% of days for the whole grid (100% for PG&E). The test covers about three autumn/winter weeks only. Raw numbers: `docs/evidence/accuracy-2026-12-02.json`. Re-measure with `python scripts/evidence.py --as-of YYYY-MM-DD --out evidence/new.json` (downloads CAISO data) or add `--cache-dir cache` to reuse saved responses.
+The gain is modest. Peak *hour* was found within 1 hour on only 29% of days for the whole grid (100% for PG&E). The test covers about three autumn/winter weeks only. Re-measure with `python scripts/evidence.py --as-of YYYY-MM-DD --out evidence/new.json` (downloads CAISO data) or add `--cache-dir cache` to reuse saved responses.
 
 ## Data and credits
 - CAISO OASIS (public): hourly demand and forecasts by area, `oasis.caiso.com`.
